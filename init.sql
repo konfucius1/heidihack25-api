@@ -34,10 +34,10 @@ CREATE INDEX IF NOT EXISTS idx_images_uploaded_at ON images(uploaded_at DESC);
 INSERT INTO presets (id, name, description, category, status, steps, steps_count, created_at, updated_at)
 VALUES
     ('1', 'Epic EMR', 'Transfer Heidi notes to Epic electronic medical records system', 'general', 'active',
-     '[{"order": 1, "action": "click", "stepImage": ""}, {"order": 2, "action": "paste", "stepImage": ""}, {"order": 3, "action": "click", "stepImage": ""}]'::jsonb,
+     '[{"order": 1, "action": "find_and_click"}, {"order": 2, "action": "paste_from_clipboard"}, {"order": 3, "action": "find_and_click"}]'::jsonb,
      3, '2025-11-25T10:30:00Z'::timestamp, '2025-11-27T14:20:00Z'::timestamp),
     ('2', 'Cerner', 'Transfer Heidi notes to Cerner health information system', 'general', 'active',
-     '[{"order": 1, "action": "click", "stepImage": ""}, {"order": 2, "action": "click", "stepImage": ""}, {"order": 3, "action": "paste", "stepImage": ""}, {"order": 4, "action": "click", "stepImage": ""}]'::jsonb,
+     '[{"order": 1, "action": "find_and_click"}, {"order": 2, "action": "find_with_scroll"}, {"order": 3, "action": "paste_from_clipboard"}, {"order": 4, "action": "type", "stepText": "Enter patient notes"}]'::jsonb,
      4, '2025-11-20T08:15:00Z'::timestamp, '2025-11-26T09:45:00Z'::timestamp)
 ON CONFLICT (id) DO NOTHING;
 

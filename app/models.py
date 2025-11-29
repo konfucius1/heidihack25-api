@@ -13,7 +13,8 @@ class StepCreate(BaseModel):
     """Model for creating a step in a preset sequence"""
     order: int
     action: str
-    step_image: Optional[str] = Field(default="", alias="stepImage")
+    step_image: Optional[str] = Field(default=None, alias="stepImage")
+    step_text: Optional[str] = Field(default=None, alias="stepText")
 
     model_config = ConfigDict(populate_by_name=True, alias_generator=to_camel)
 

@@ -154,7 +154,7 @@ async def create_preset(
         )
 
         # Upload config.json to R2 for RPA client
-        steps_list = [step.model_dump() for step in preset.steps]
+        steps_list = [step.model_dump(by_alias=True, exclude_none=True) for step in preset.steps]
         upload_config_to_r2(preset.name, steps_list)
 
         return PresetResponse(
@@ -278,7 +278,7 @@ async def update_preset(
             param_count += 1
 
         if preset_update.steps is not None:
-            steps_json = json.dumps([step.model_dump() for step in preset_update.steps])
+            steps_json = json.dumps([step.model_dump(by_alias=True, exclude_none=True) for step in preset_update.steps])
             update_fields.append(f"steps = ${param_count}")
             values.append(steps_json)
             param_count += 1
